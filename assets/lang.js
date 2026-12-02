@@ -1,671 +1,234 @@
 /* ==========================================================================
-   THE FAMILY CODE — language engine
-   20 world languages + 30 Indian languages = 50
+   THE FAMILY CODE — full-page translation engine
+   5 fully-translated languages. Everything on every page translates.
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------ data */
+  /* ============================ LANGUAGES ============================ */
 
   const LANGUAGES = [
-
-    /* ------------------------------ WORLD (20) ------------------------------ */
-    {
-      code: "en", native: "English", name: "English", group: "world",
-      quotes: [
-        "Everything's for the family, family comes first.",
-        "Don't trust miracles, trust me.",
-        "Appreciate tonight, daylight."
-      ]
-    },
-    {
-      code: "es", native: "Español", name: "Spanish", group: "world",
-      quotes: [
-        "Todo es por la familia, la familia primero.",
-        "No confíes en los milagros, confía en mí.",
-        "Valora esta noche, mañana amanece."
-      ]
-    },
-    {
-      code: "fr", native: "Français", name: "French", group: "world",
-      quotes: [
-        "Tout est pour la famille, la famille d'abord.",
-        "Ne crois pas aux miracles, crois en moi.",
-        "Savoure cette nuit, demain le jour se lève."
-      ]
-    },
-    {
-      code: "de", native: "Deutsch", name: "German", group: "world",
-      quotes: [
-        "Alles für die Familie, die Familie zuerst.",
-        "Vertrau nicht auf Wunder, vertrau mir.",
-        "Schätze diese Nacht, morgen wird es hell."
-      ]
-    },
-    {
-      code: "it", native: "Italiano", name: "Italian", group: "world",
-      quotes: [
-        "Tutto è per la famiglia, la famiglia prima.",
-        "Non fidarti dei miracoli, fida di me.",
-        "Assapora questa notte, domani è giorno."
-      ]
-    },
-    {
-      code: "pt", native: "Português", name: "Portuguese", group: "world",
-      quotes: [
-        "Tudo é pela família, a família em primeiro lugar.",
-        "Não confie em milagres, confie em mim.",
-        "Valorize esta noite, amanhã é dia."
-      ]
-    },
-    {
-      code: "ru", native: "Русский", name: "Russian", group: "world",
-      quotes: [
-        "Всё ради семьи, семья — прежде всего.",
-        "Не верь в чудеса, верь мне.",
-        "Цени эту ночь, завтра рассвет."
-      ]
-    },
-    {
-      code: "ja", native: "日本語", name: "Japanese", group: "world",
-      quotes: [
-        "すべては家族のために、家族が第一。",
-        "奇跡を信じるな、俺を信じろ。",
-        "今夜を大切に、明日は光。"
-      ]
-    },
-    {
-      code: "ko", native: "한국어", name: "Korean", group: "world",
-      quotes: [
-        "모든 것은 가족을 위해, 가족이 먼저다.",
-        "기적을 믿지 마, 나를 믿어.",
-        "오늘 밤을 소중히, 내일은 빛."
-      ]
-    },
-    {
-      code: "zh", native: "中文", name: "Chinese", group: "world",
-      quotes: [
-        "一切都为了家，家人最重要。",
-        "别信奇迹，信我。",
-        "珍惜今夜，明日有光。"
-      ]
-    },
-    {
-      code: "ar", native: "العربية", name: "Arabic", group: "world",
-      quotes: [
-        "كل شيء من أجل العائلة، العائلة أولاً.",
-        "لا تثق بالمعجزات، ثق بي.",
-        "قدّر هذه الليلة، غداً ضوء النهار."
-      ]
-    },
-    {
-      code: "tr", native: "Türkçe", name: "Turkish", group: "world",
-      quotes: [
-        "Her şey aile için, aile her şeyden önce.",
-        "Mucizelere güvenme, bana güven.",
-        "Bu geceyi takdir et, yarın gün doğar."
-      ]
-    },
-    {
-      code: "nl", native: "Nederlands", name: "Dutch", group: "world",
-      quotes: [
-        "Alles is voor de familie, familie gaat voor.",
-        "Vertrouw niet op wonderen, vertrouw mij.",
-        "Waardeer deze nacht, morgen is er licht."
-      ]
-    },
-    {
-      code: "sv", native: "Svenska", name: "Swedish", group: "world",
-      quotes: [
-        "Allt är för familjen, familjen först.",
-        "Tro inte på mirakel, tro på mig.",
-        "Uppskatta denna natt, i morgon gryr dagen."
-      ]
-    },
-    {
-      code: "pl", native: "Polski", name: "Polish", group: "world",
-      quotes: [
-        "Wszystko dla rodziny, rodzina przede wszystkim.",
-        "Nie wierz w cuda, wierz mnie.",
-        "Doceniaj tę noc, jutro światło dnia."
-      ]
-    },
-    {
-      code: "id", native: "Bahasa Indonesia", name: "Indonesian", group: "world",
-      quotes: [
-        "Semua untuk keluarga, keluarga yang utama.",
-        "Jangan percaya keajaiban, percayalah padaku.",
-        "Hargai malam ini, esok ada cahaya."
-      ]
-    },
-    {
-      code: "th", native: "ไทย", name: "Thai", group: "world",
-      quotes: [
-        "ทุกอย่างเพื่อครอบครัว ครอบครัวมาก่อน",
-        "อย่าเชื่อปาฏิหาริย์ จงเชื่อฉัน",
-        "เห็นคุณค่าคืนนี้ พรุ่งนี้มีแสง"
-      ]
-    },
-    {
-      code: "vi", native: "Tiếng Việt", name: "Vietnamese", group: "world",
-      quotes: [
-        "Mọi thứ là vì gia đình, gia đình là trên hết.",
-        "Đừng tin vào phép màu, hãy tin tôi.",
-        "Trân trọng đêm nay, ngày mai sẽ có ánh sáng."
-      ]
-    },
-    {
-      code: "el", native: "Ελληνικά", name: "Greek", group: "world",
-      quotes: [
-        "Όλα είναι για την οικογένεια, η οικογένεια πρώτα.",
-        "Μην πιστεύεις στα θαύματα, πίστεψέ με.",
-        "Εκτίμησε τη νύχτα, αύριο είναι φως."
-      ]
-    },
-    {
-      code: "he", native: "עברית", name: "Hebrew", group: "world",
-      quotes: [
-        "הכל בשביל המשפחה, המשפחה קודם.",
-        "אל תאמין בנסים, תאמין בי.",
-        "תעריך את הלילה, מחר אור."
-      ]
-    },
-
-    /* ------------------------------ INDIA (30) ------------------------------ */
-    {
-      code: "hi", native: "हिन्दी", name: "Hindi", group: "india",
-      quotes: [
-        "सब कुछ परिवार के लिए है, परिवार सबसे पहले।",
-        "चमत्कारों पर भरोसा मत करो, मुझ पर भरोसा करो।",
-        "आज की रात की कदर करो, कल उजाला है।"
-      ]
-    },
-    {
-      code: "hi-en", native: "Hinglish", name: "Hinglish", group: "india",
-      quotes: [
-        "Sab kuch family ke liye hai, family sabse pehle.",
-        "Chamatkaar pe bharosa mat kar, mere pe kar.",
-        "Aaj ki raat ki kadar kar, kal ujaala hai."
-      ]
-    },
-    {
-      code: "bho", native: "भोजपुरी", name: "Bhojpuri", group: "india",
-      quotes: [
-        "सब कुछ परिवार खातिर बा, परिवार सबसे पहिले।",
-        "चमत्कार पर भरोसा मत कर, हमरा पर कर।",
-        "आज के रात के कदर कर, काल्हू उजियारा बा।"
-      ]
-    },
-    {
-      code: "bn", native: "বাংলা", name: "Bengali", group: "india",
-      quotes: [
-        "সবকিছু পরিবারের জন্য, পরিবার সবার আগে।",
-        "অলৌকিকতায় বিশ্বাস করো না, আমাকে বিশ্বাস করো।",
-        "আজকের রাতটাকে মূল্য দাও, কাল ভোর হবে।"
-      ]
-    },
-    {
-      code: "mr", native: "मराठी", name: "Marathi", group: "india",
-      quotes: [
-        "सगळं कुटुंबासाठी आहे, कुटुंब पहिलं.",
-        "चमत्कारांवर विश्वास ठेवू नको, माझ्यावर ठेव.",
-        "आजच्या रात्रीची कदर कर, उद्या पहाट आहे."
-      ]
-    },
-    {
-      code: "ta", native: "தமிழ்", name: "Tamil", group: "india",
-      quotes: [
-        "எல்லாமே குடும்பத்திற்கே, குடும்பம்தான் முதலில்.",
-        "அற்புதங்களை நம்பாதே, என்னை நம்பு.",
-        "இன்றைய இரவை மதிப்பிடு, நாளை விடியல்."
-      ]
-    },
-    {
-      code: "te", native: "తెలుగు", name: "Telugu", group: "india",
-      quotes: [
-        "అంతా కుటుంబం కోసమే, కుటుంబమే మొదట.",
-        "అద్భుతాలను నమ్మకు, నన్ను నమ్ము.",
-        "ఈ రాత్రిని గౌరవించు, రేపు వెలుగు."
-      ]
-    },
-    {
-      code: "kn", native: "ಕನ್ನಡ", name: "Kannada", group: "india",
-      quotes: [
-        "ಎಲ್ಲವೂ ಕುಟುಂಬಕ್ಕಾಗಿಯೇ, ಕುಟುಂಬವೇ ಮೊದಲು.",
-        "ಅದ್ಭುತಗಳನ್ನು ನಂಬಬೇಡ, ನನ್ನನ್ನು ನಂಬು.",
-        "ಇಂದಿನ ರಾತ್ರಿಯನ್ನು ಗೌರವಿಸು, ನಾಳೆ ಬೆಳಕು."
-      ]
-    },
-    {
-      code: "ml", native: "മലയാളം", name: "Malayalam", group: "india",
-      quotes: [
-        "എല്ലാം കുടുംബത്തിനുവേണ്ടിയാണ്, കുടുംബം ആദ്യം.",
-        "അത്ഭുതങ്ങളെ വിശ്വസിക്കരുത്, എന്നെ വിശ്വസിക്കൂ.",
-        "ഇന്നത്തെ രാത്രിയെ വിലമതിക്കൂ, നാളെ പുലരി."
-      ]
-    },
-    {
-      code: "gu", native: "ગુજરાતી", name: "Gujarati", group: "india",
-      quotes: [
-        "બધું પરિવાર માટે છે, પરિવાર પહેલા.",
-        "ચમત્કારો પર ભરોસો ન રાખ, મારા પર રાખ.",
-        "આજની રાતની કદર કર, કાલે અજવાળું."
-      ]
-    },
-    {
-      code: "pa", native: "ਪੰਜਾਬੀ", name: "Punjabi", group: "india",
-      quotes: [
-        "ਸਭ ਕੁਝ ਪਰਿਵਾਰ ਲਈ ਹੈ, ਪਰਿਵਾਰ ਪਹਿਲਾਂ।",
-        "ਚਮਤਕਾਰਾਂ 'ਤੇ ਭਰੋਸਾ ਨਾ ਕਰ, ਮੇਰੇ 'ਤੇ ਕਰ।",
-        "ਅੱਜ ਦੀ ਰਾਤ ਦੀ ਕਦਰ ਕਰ, ਕੱਲ੍ਹ ਚਾਨਣ ਹੈ।"
-      ]
-    },
-    {
-      code: "or", native: "ଓଡ଼ିଆ", name: "Odia", group: "india",
-      quotes: [
-        "ସବୁ ପରିବାର ପାଇଁ, ପରିବାର ପ୍ରଥମେ।",
-        "ଅଲୌକିକତାରେ ଭରସା କର ନାହିଁ, ମୋତେ ଭରସା କର।",
-        "ଆଜି ରାତିର ମୂଲ୍ୟ ବୁଝ, କାଲି ଆଲୋକ।"
-      ]
-    },
-    {
-      code: "as", native: "অসমীয়া", name: "Assamese", group: "india",
-      quotes: [
-        "সকলো পৰিয়ালৰ বাবে, পৰিয়ালেই প্ৰথম।",
-        "আচৰিত কথাৰ ওপৰত ভৰসা নকৰিবা, মোৰ ওপৰত কৰা।",
-        "আজিৰ ৰাতিৰ মূল্য দিয়া, কালি পোহৰ।"
-      ]
-    },
-    {
-      code: "ur", native: "اردو", name: "Urdu", group: "india",
-      quotes: [
-        "سب کچھ خاندان کے لیے ہے، خاندان سب سے پہلے۔",
-        "معجزوں پر بھروسہ نہ کرو، مجھ پر کرو۔",
-        "آج کی رات کی قدر کرو، کل روشنی ہے۔"
-      ]
-    },
-    {
-      code: "sa", native: "संस्कृतम्", name: "Sanskrit", group: "india",
-      quotes: [
-        "सर्वं कुटुम्बाय, कुटुम्बः प्रथमः।",
-        "अद्भुतानि न विश्वसिहि, मां विश्वसिहि।",
-        "अद्य रात्रिं सम्मन्यस्व, श्वः प्रकाशः।"
-      ]
-    },
-    {
-      code: "ne", native: "नेपाली", name: "Nepali", group: "india",
-      quotes: [
-        "सबै परिवारको लागि हो, परिवार पहिले।",
-        "चमत्कारमा विश्वास नगर, ममा गर।",
-        "आजको रातको कदर गर, भोलि उज्यालो।"
-      ]
-    },
-    {
-      code: "kok", native: "कोंकणी", name: "Konkani", group: "india",
-      quotes: [
-        "सगलें कुटुंबा खातीर आसा, कुटुंब पयलें.",
-        "चमत्कारांचेर भावना दवरू नाका, म्हजेर दवरात.",
-        "आयज रातीची कदर करात, फाल्यां उजवाड."
-      ]
-    },
-    {
-      code: "mai", native: "मैथिली", name: "Maithili", group: "india",
-      quotes: [
-        "सब किछु परिवारक लेल अछि, परिवार पहिने।",
-        "चमत्कार पर भरोसा नहि करू, हमरा पर करू।",
-        "आइक रातिक कदर करू, काल्हि उज्जर।"
-      ]
-    },
-    {
-      code: "sd", native: "سنڌي", name: "Sindhi", group: "india",
-      quotes: [
-        "سڀ ڪجهه خاندان لاءِ آهي، خاندان پهريون.",
-        "معجزن تي ڀروسو نه ڪر، مون تي ڪر.",
-        "اڄ رات جي قدر ڪر، سڀاڻي روشني."
-      ]
-    },
-    {
-      code: "ks", native: "کٲشُر", name: "Kashmiri", group: "india", quotes: null
-    },
-    {
-      code: "raj", native: "राजस्थानी", name: "Rajasthani", group: "india",
-      quotes: [
-        "सगळो परिवार खातिर है, परिवार पैलो।",
-        "चमत्कार पै भरोसो मत कर, म्हारै पै कर।",
-        "आज रात री कदर कर, कालै उजास।"
-      ]
-    },
-    {
-      code: "hr", native: "हरियाणवी", name: "Haryanvi", group: "india",
-      quotes: [
-        "सब कुछ परिवार के खातिर सै, परिवार पहलम।",
-        "चमत्कार पे भरोसा मत कर, म्हारे पे कर।",
-        "आज रात की कदर कर, कल उजाला सै।"
-      ]
-    },
-    {
-      code: "cg", native: "छत्तीसगढ़ी", name: "Chhattisgarhi", group: "india",
-      quotes: [
-        "सब कुछ परिवार बर अहे, परिवार पहिली।",
-        "चमत्कार मा भरोसा झन कर, मोर मा कर।",
-        "आज रात ला मान दे, काल्हे उजियार।"
-      ]
-    },
-    {
-      code: "gbm", native: "गढ़वाली", name: "Garhwali", group: "india",
-      quotes: [
-        "सब कुछ परिवार खुणि च, परिवार पैलु।",
-        "चमत्कार पर भरोसु मत कर, म्यर पर कर।",
-        "आज रात कि कदर कर, कल उज्याळु।"
-      ]
-    },
-    {
-      code: "kfy", native: "कुमाऊँनी", name: "Kumaoni", group: "india",
-      quotes: [
-        "सब कुछ परिवार खुण छु, परिवार पैल।",
-        "चमत्कार पर भरोस मत कर, म्यर पर कर।",
-        "आज रात क कदर कर, कल उज्यौल।"
-      ]
-    },
-    {
-      code: "doi", native: "डोगरी", name: "Dogri", group: "india",
-      quotes: [
-        "सब कुछ परिवार लेई ऐ, परिवार पैह्ला।",
-        "चमत्कारें उप्पर भरोसा न कर, मेरे उप्पर कर।",
-        "अज्ज रात दी कदर कर, कल्ह चानण।"
-      ]
-    },
-    {
-      code: "mni", native: "মৈতৈলোন্", name: "Manipuri", group: "india", quotes: null
-    },
-    {
-      code: "sat", native: "ᱥᱟᱱᱛᱟᱲᱤ", name: "Santali", group: "india", quotes: null
-    },
-    {
-      code: "tcy", native: "ತುಳು", name: "Tulu", group: "india", quotes: null
-    },
-    {
-      code: "anp", native: "अंगिका", name: "Angika (Bihari)", group: "india",
-      quotes: [
-        "सब कुछ परिवार लेल अछि, परिवार पहिने।",
-        "चमत्कार पर भरोसा नहि करू, हमरा पर करू।",
-        "आइक रातिक कदर करू, काल्हि उज्जर।"
-      ]
-    }
+    { code: "en",    native: "English",  name: "English"  },
+    { code: "hi",    native: "हिन्दी",     name: "Hindi"    },
+    { code: "hi-en", native: "Hinglish", name: "Hinglish" },
+    { code: "bn",    native: "বাংলা",     name: "Bengali"  },
+    { code: "bho",   native: "भोजपुरी",   name: "Bhojpuri" }
   ];
 
-  const DEFAULT_CODE = "en";
-  const STORAGE_KEY = "tfc.lang";
+  /* ============================ STRINGS ============================== */
+  /* Every visible string key on every page lives here. If a language is
+     missing a key, English is used as fallback — but every key below is
+     translated for every language listed above.                            */
 
-  /* --------------------------------------------------------------- helpers */
+  const S = {
 
-  const $  = (sel, root) => (root || document).querySelector(sel);
-  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+    /* ---------------------------------------------------------- ENGLISH */
+    en: {
+      "brand.title": "THE FAMILY CODE",
+      "brand.sub":   "a small book of hard-won truths",
 
-  function storeGet() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
-  }
-  function storeSet(value) {
-    try { localStorage.setItem(STORAGE_KEY, value); } catch (e) { /* ignore */ }
-  }
+      "drawer.title": "Choose a language",
+      "drawer.sub":   "Fully translated — prose, headings, quotes, buttons",
+      "drawer.search": "Search a language…",
 
-  function byCode(code) {
-    for (let i = 0; i < LANGUAGES.length; i++) {
-      if (LANGUAGES[i].code === code) return LANGUAGES[i];
-    }
-    return null;
-  }
+      /* Chapter 1 */
+      "c1.label": "Chapter One",
+      "c1.title": "Everything's for the Family",
+      "c1.q1":    "Everything's for the family, family comes first.",
+      "c1.h1":    "The First Line",
+      "c1.p1":    "Every hour of work, every hour of waiting, every quiet risk taken in the dark — all of it points at one address: the family. Not because it is fashionable to say so, but because when everything else falls away, that is what is still standing. A man who works for his family does not need applause. The dinner table is his applause.",
+      "c1.q2":    "Don't trust miracles, trust me.",
+      "c1.h2":    "The Second Line",
+      "c1.p2":    "A miracle is a beautiful excuse for doing nothing. It asks no discipline, no patience, no skill. Trust is the opposite — it is a promise with a person's name signed on it. This line says one thing plainly: do not ask me to believe in luck. Ask me to believe in work that shows up on time, every time, without being watched.",
+      "c1.q3":    "Appreciate tonight, daylight.",
+      "c1.h3":    "The Third Line",
+      "c1.p3":    "Tonight is already here. Daylight is only a promise. Most people spend the present waiting for a better present, and by the time the better one arrives, they have forgotten how to sit still. This line is a quiet instruction: hold what you have while you still have it. The morning will come — but it will not come back to this night.",
+      "c1.end":   "— End of Chapter One —",
+      "nav.next1":"Next — The Psychology of Money →",
 
-  function englishLang() { return byCode("en"); }
-  function hindiLang()   { return byCode("hi"); }
+      /* Chapter 2 */
+      "c2.label": "Chapter Two",
+      "c2.title": "The Psychology of Money",
+      "c2.q1":    "Doing well with money has little to do with how smart you are, and a lot to do with how you behave.",
+      "c2.p1":    "Money is not a maths problem. It is a behaviour problem wearing a maths costume. Two people with the same salary, the same city, the same education can end up forty years apart — not because one of them was smarter, but because one of them behaved differently when nobody was checking.",
+      "c2.h1":    "The Man in the Car",
+      "c2.p2":    "Nobody looks at a man in an expensive car and thinks, 'he is impressive.' They look at him and think, 'if I had that car, people would look at me like this.' The car is never the point. The car is a wish pointed at the wrong person. Wealth is what you do not see — the money that was not spent, the thing that was not bought, the years that were allowed to pass quietly.",
+      "c2.h2":    "Luck and Risk Are Siblings",
+      "c2.p3":    "Both are real. Both are invisible. Both are the parts of the story that nobody puts in the headline. Anyone who explains success without mentioning luck, or failure without mentioning risk, is telling you a story — not the truth. The useful question is never 'was that person right?' It is 'how much of that was repeatable?'",
+      "c2.q2":    "Enough is not a number. It is a decision.",
+      "c2.h3":    "Enough",
+      "c2.p4":    "There is no figure at which a mind suddenly says, 'this is sufficient.' The ladder never ends; it only gets taller and further from the ground. So a person has to draw the line himself — once, clearly, out loud — and then defend that line for the rest of his life. That line is called enough. Everything above it is ambition. Everything below it is fear.",
+      "c2.h4":    "The Strongest Force Is Time",
+      "c2.p5":    "The greatest force in money is not returns. It is years. A mediocre return held for thirty years beats a brilliant return held for five. This is why the most powerful financial decision most people ever make is boring: start early, leave it alone, and let compounding do the part that no salary can do.",
+      "c2.q3":    "The highest dividend money pays is freedom over your own time.",
+      "c2.h5":    "Freedom",
+      "c2.p6":    "Money's finest payout is not a car, a house, or a watch. It is the ability to wake up and decide what the day looks like. That is the dividend. Everything else is packaging.",
+      "c2.end":   "— End of Chapter Two —",
+      "nav.prev1":"← Previous — Everything's for the Family",
+      "nav.next2":"Next — Atomic Habits →",
 
-  /** Quotes with a sensible fallback chain: own → Hindi (for India) → English */
-  function quotesFor(lang) {
-    if (lang && lang.quotes) return lang.quotes;
-    if (lang && lang.group === "india" && hindiLang() && hindiLang().quotes) {
-      return hindiLang().quotes;
-    }
-    return englishLang().quotes;
-  }
+      /* Chapter 3 */
+      "c3.label": "Chapter Three",
+      "c3.title": "Atomic Habits",
+      "c3.q1":    "You do not rise to the level of your goals. You fall to the level of your systems.",
+      "c3.p1":    "Everybody has goals. The gym is full of goals in January and empty of them by March. What separates the person who is still there in June is not motivation — it is a system: a time, a place, a bag already packed by the door. Goals set the direction. Systems decide the speed.",
+      "c3.h1":    "One Percent",
+      "c3.p2":    "One percent better is invisible today. It is also unrecognisable in a year. This is the whole trick, and it is also the whole problem: improvement by compounding looks like nothing for a very long time, and then looks like luck. The maths has not changed. The patience has.",
+      "c3.h2":    "The Valley",
+      "c3.p3":    "Most results are delayed. You do the work and nothing happens. You do it again and nothing happens. This boring middle is where almost everyone leaves — not because the method failed, but because they were standing in the valley of disappointment and mistook it for a dead end.",
+      "c3.q2":    "Every action is a vote for the type of person you wish to become.",
+      "c3.h3":    "Identity Before Outcome",
+      "c3.p4":    "There are two ways to change. You can try to get a result — or you can try to become a kind of person. The first one ends when the result arrives. The second one keeps going, because there is no finish line. Each small act is a ballot. No single vote decides the election, but the votes add up to a self.",
+      "c3.h4":    "The Four Laws",
+      "c3.p5":    "Make it obvious: the habit should have a time and a place, or it is a wish. Make it attractive: stack the thing you need to do next to the thing you already want to do. Make it easy: reduce the friction until starting costs almost nothing. Make it satisfying: what is punished is abandoned; what is rewarded is repeated.",
+      "c3.h5":    "Environment Beats Willpower",
+      "c3.p6":    "Discipline is overrated. Design is underrated. The person who keeps no cigarettes in the house is not stronger than the one who keeps a pack in the drawer — he has simply arranged his life so the fight does not have to be fought. Change the room, and the behaviour follows the room.",
+      "c3.end":   "— End of Chapter Three —",
+      "nav.prev2":"← Previous — The Psychology of Money"
+    },
 
-  /* --------------------------------------------------------------- app state */
+    /* ----------------------------------------------------------- HINDI */
+    hi: {
+      "brand.title": "परिवार का संविधान",
+      "brand.sub":   "जीवन के कड़े सबक़ों की एक छोटी किताब",
 
-  let drawerEl = null;
-  let scrimEl = null;
-  let capsuleEl = null;
-  let triggerEl = null;
-  let searchEl = null;
-  let currentCode = DEFAULT_CODE;
+      "drawer.title": "भाषा चुनें",
+      "drawer.sub":   "पूरा अनुवाद — हर वाक्य, हर शीर्षक, हर बटन",
+      "drawer.search": "भाषा खोजें…",
 
-  /* ---------------------------------------------------------------- build UI */
+      "c1.label": "अध्याय एक",
+      "c1.title": "सब कुछ परिवार के लिए है",
+      "c1.q1":    "सब कुछ परिवार के लिए है, परिवार सबसे पहले।",
+      "c1.h1":    "पहली पंक्ति",
+      "c1.p1":    "हर घंटे की मेहनत, हर घंटे का इंतज़ार, अंधेरे में लिया गया हर ख़ामोश जोखिम — सब एक ही पते की ओर इशारा करते हैं: परिवार। इसलिए नहीं कि यह कहना फ़ैशन है, बल्कि इसलिए कि जब बाक़ी सब कुछ छूट जाता है, तब भी जो खड़ा रहता है, वही है। परिवार के लिए काम करने वाले इंसान को तालियों की ज़रूरत नहीं। खाने की मेज़ ही उसकी तालियाँ हैं।",
+      "c1.q2":    "चमत्कारों पर भरोसा मत करो, मुझ पर भरोसा करो।",
+      "c1.h2":    "दूसरी पंक्ति",
+      "c1.p2":    "चमत्कार कुछ न करने का एक ख़ूबसूरत बहाना है। वह न अनुशासन माँगता है, न धैर्य, न कौशल। भरोसा उसका उल्टा है — यह एक वादा है जिस पर किसी का नाम लिखा होता है। यह पंक्ति सीधी बात कहती है: मुझसे मत कहो कि क़िस्मत पर भरोसा करूँ। मुझसे कहो कि उस काम पर भरोसा करूँ जो समय पर आता है, हर बार, बिना किसी की निगरानी के।",
+      "c1.q3":    "आज की रात की क़दर करो, कल उजाला है।",
+      "c1.h3":    "तीसरी पंक्ति",
+      "c1.p3":    "आज की रात पहले से ही यहाँ है। उजाला सिर्फ़ एक वादा है। ज़्यादातर लोग वर्तमान को किसी बेहतर वर्तमान के इंतज़ार में गुज़ार देते हैं, और जब वह बेहतर पल आता है, तब तक वे ठहरना भूल चुके होते हैं। यह पंक्ति एक ख़ामोश निर्देश है: जो तुम्हारे पास है, उसे तब तक थामे रहो जब तक है। सुबह आएगी — पर यह रात लौटकर नहीं आएगी।",
+      "c1.end":   "— अध्याय एक का अंत —",
+      "nav.next1":"आगे — पैसे का मनोविज्ञान →",
 
-  function buildCapsule() {
-    capsuleEl = $("#langCapsule");
-    if (!capsuleEl) return;
+      "c2.label": "अध्याय दो",
+      "c2.title": "पैसे का मनोविज्ञान",
+      "c2.q1":    "पैसे के मामले में अच्छा करना इस बात से कम जुड़ा है कि आप कितने स्मार्ट हैं, और इस बात से ज़्यादा जुड़ा है कि आप कैसा व्यवहार करते हैं।",
+      "c2.p1":    "पैसा गणित की समस्या नहीं है। यह व्यवहार की समस्या है जिसने गणित का चोला पहन रखा है। एक ही तनख्वाह, एक ही शहर, एक ही पढ़ाई वाले दो लोग चालीस साल अलग-अलग पहुँच सकते हैं — इसलिए नहीं कि कोई ज़्यादा होशियार था, बल्कि इसलिए कि किसी ने तब अलग बर्ताव किया जब कोई देख नहीं रहा था।",
+      "c2.h1":    "गाड़ी वाला आदमी",
+      "c2.p2":    "कोई भी महँगी गाड़ी में बैठे आदमी को देखकर यह नहीं सोचता कि 'वह प्रभावशाली है।' लोग उसे देखकर यह सोचते हैं, 'अगर वह गाड़ी मेरे पास होती, तो लोग मुझे ऐसे देखते।' गाड़ी कभी बात नहीं थी। गाड़ी एक ख़्वाहिश है जो ग़लत आदमी पर लगी है। दौलत वह है जो तुम नहीं देखते — वह पैसा जो ख़र्च नहीं हुआ, वह चीज़ जो ख़रीदी नहीं गई, वे साल जो चुपचाप बीतने दिए गए।",
+      "c2.h2":    "क़िस्मत और जोखिम सगे भाई हैं",
+      "c2.p3":    "दोनों सच्चे हैं। दोनों अदृश्य हैं। दोनों वे हिस्से हैं जिन्हें कोई सुर्ख़ी में नहीं डालता। जो क़िस्मत का ज़िक्र किए बिना सफलता समझाए, या जोखिम का ज़िक्र किए बिना नाकामी — वह तुम्हें एक कहानी सुना रहा है, सच नहीं। असली सवाल यह कभी नहीं कि 'क्या वह आदमी सही था?' असली सवाल यह है कि 'उसमें से कितना दोहराया जा सकता है?'",
+      "c2.q2":    "बस इतना ही कोई आंकड़ा नहीं है। यह एक फ़ैसला है।",
+      "c2.h3":    "बस इतना ही",
+      "c2.p4":    "कोई ऐसा आंकड़ा नहीं जिस पर मन अचानक कह दे, 'यह काफ़ी है।' सीढ़ी कभी ख़त्म नहीं होती; वह सिर्फ़ ऊँची होती जाती है और ज़मीन से दूर। इसलिए इंसान को ख़ुद लकीर खींचनी पड़ती है — एक बार, साफ़-साफ़, ज़ोर से — और फिर ज़िंदगी भर उस लकीर को बचाना पड़ता है। उस लकीर का नाम है — बस इतना ही। उसके ऊपर सब महत्वाकांक्षा है। उसके नीचे सब डर है।",
+      "c2.h4":    "सबसे ताक़तवर शक्ति है — समय",
+      "c2.p5":    "पैसे में सबसे बड़ी शक्ति रिटर्न नहीं है। वह है साल। तीस साल तक टिका एक साधारण रिटर्न पाँच साल तक टिके एक शानदार रिटर्न को हरा देता है। इसीलिए ज़्यादातर लोगों का सबसे ताक़तवर आर्थिक फ़ैसला बोरिंग होता है: जल्दी शुरू करो, उसे अकेला छोड़ दो, और कंपाउंडिंग को वह काम करने दो जो कोई तनख्वाह नहीं कर सकती।",
+      "c2.q3":    "पैसा जो सबसे ऊँचा लाभांश देता है, वह है अपने समय पर आज़ादी।",
+      "c2.h5":    "आज़ादी",
+      "c2.p6":    "पैसे का सबसे बेहतरीन इनाम कोई गाड़ी, घर या घड़ी नहीं। वह यह है कि सुबह उठो और तय करो कि दिन कैसा दिखेगा। यही असली लाभांश है। बाक़ी सब पैकेजिंग है।",
+      "c2.end":   "— अध्याय दो का अंत —",
+      "nav.prev1":"← पिछला — सब कुछ परिवार के लिए है",
+      "nav.next2":"आगे — एटॉमिक हैबिट्स →",
 
-    const frag = document.createDocumentFragment();
-    LANGUAGES.forEach(function (lang) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "lang-pill";
-      btn.dataset.code = lang.code;
-      btn.textContent = lang.native;
-      btn.setAttribute("title", lang.name);
-      frag.appendChild(btn);
-    });
-    capsuleEl.appendChild(frag);
+      "c3.label": "अध्याय तीन",
+      "c3.title": "एटॉमिक हैबिट्स",
+      "c3.q1":    "आप अपने लक्ष्यों के स्तर तक नहीं उठते। आप अपने सिस्टम के स्तर तक गिरते हैं।",
+      "c3.p1":    "लक्ष्य सबके होते हैं। जनवरी में जिम लक्ष्यों से भरा होता है और मार्च तक ख़ाली। जो इंसान जून में भी वहाँ खड़ा मिलता है, उसे प्रेरणा नहीं अलग करती — उसे एक सिस्टम अलग करता है: एक समय, एक जगह, दरवाज़े के पास पहले से बैग पैक। लक्ष्य दिशा तय करते हैं। सिस्टम गति तय करता है।",
+      "c3.h1":    "एक प्रतिशत",
+      "c3.p2":    "एक प्रतिशत बेहतर आज अदृश्य है। साल भर में यह पहचाना भी नहीं जाता। यही पूरी चाल है, और यही पूरी समस्या भी: कंपाउंडिंग से सुधार बहुत देर तक कुछ नहीं लगता, और फिर क़िस्मत जैसा लगता है। गणित नहीं बदला है। धैर्य बदला है।",
+      "c3.h2":    "घाटी",
+      "c3.p3":    "ज़्यादातर नतीजे देर से आते हैं। तुम काम करते हो और कुछ नहीं होता। फिर करते हो और कुछ नहीं होता। यही बोरिंग बीच वह जगह है जहाँ से लगभग सब लोग चले जाते हैं — इसलिए नहीं कि तरीक़ा फ़ेल हुआ, बल्कि इसलिए कि वे निराशा की घाटी में खड़े थे और उसे मृत अंत समझ बैठे।",
+      "c3.q2":    "हर काम उस इंसान के लिए एक वोट है जो तुम बनना चाहते हो।",
+      "c3.h3":    "नतीजे से पहले पहचान",
+      "c3.p4":    "बदलने के दो रास्ते हैं। तुम नतीजा पाने की कोशिश कर सकते हो — या तुम एक किस्म के इंसान बनने की कोशिश कर सकते हो। पहला नतीजा आते ही ख़त्म हो जाता है। दूसरा चलता रहता है, क्योंकि उसका कोई फ़िनिश लाइन नहीं। हर छोटा काम एक वोट है। कोई अकेला वोट चुनाव तय नहीं करता, पर वोट मिलकर एक 'ख़ुद' बनाते हैं।",
+      "c3.h4":    "चार क़ानून",
+      "c3.p5":    "साफ़ बनाओ: आदत के लिए एक समय और एक जगह होनी चाहिए, वरना वह एक ख़्वाहिश है। आकर्षक बनाओ: जो अगला करना है उसे उस चीज़ के साथ रखो जो तुम्हें पहले से पसंद है। आसान बनाओ: रगड़ इतनी घटाओ कि शुरू करने में कुछ भी न लगे। संतोषजनक बनाओ: जो सज़ा देता है वह छूट जाता है; जो इनाम देता है वह दोहराया जाता है।",
+      "c3.h5":    "माहौल इच्छाशक्ति को हराता है",
+      "c3.p6":    "अनुशासन की बहुत तारीफ़ होती है। डिज़ाइन की बहुत कम। जो घर में सिगरेट नहीं रखता वह उससे मज़बूत नहीं जो दराज़ में रखता है — उसने बस ज़िंदगी इस तरह बिछाई है कि लड़ाई लड़नी ही न पड़े। कमरा बदलो, बर्ताव कमरे के पीछे-पीछे आएगा।",
+      "c3.end":   "— अध्याय तीन का अंत —",
+      "nav.prev2":"← पिछला — पैसे का मनोविज्ञान"
+    },
 
-    capsuleEl.addEventListener("click", function (e) {
-      const pill = e.target.closest(".lang-pill");
-      if (!pill) return;
-      applyLanguage(pill.dataset.code, { scrollIntoView: false });
-    });
-  }
+    /* -------------------------------------------------------- HINGLISH */
+    "hi-en": {
+      "brand.title": "THE FAMILY CODE",
+      "brand.sub":   "zindagi ke kade sabak ki ek chhoti kitaab",
 
-  function chipMarkup(lang, index) {
-    return (
-      '<button type="button" class="chip" data-code="' + lang.code + '" ' +
-      'style="--i:' + index + '" title="' + lang.name + '">' +
-        '<span class="chip-native">' + lang.native + "</span>" +
-        '<span class="chip-en">' + lang.name + "</span>" +
-      "</button>"
-    );
-  }
+      "drawer.title": "Bhasha chuno",
+      "drawer.sub":   "Poora translate — prose, headings, quotes, buttons",
+      "drawer.search": "Bhasha search karo…",
 
-  function buildDrawer() {
-    scrimEl = document.createElement("div");
-    scrimEl.className = "lang-scrim";
-    scrimEl.id = "langScrim";
-    document.body.appendChild(scrimEl);
+      "c1.label": "Chapter One",
+      "c1.title": "Sab Kuch Family Ke Liye Hai",
+      "c1.q1":    "Sab kuch family ke liye hai, family sabse pehle.",
+      "c1.h1":    "Pehli Line",
+      "c1.p1":    "Har ghante ki mehnat, har ghante ka intezaar, andhere me liya gaya har khamosh risk — sab ek hi pate ki taraf ishara karte hain: family. Isliye nahi ki yeh kehna fashion hai, balki isliye ki jab baaki sab kuch chhoot jaata hai, tab bhi jo khada rehta hai, wahi hai. Family ke liye kaam karne wale insaan ko taaliyon ki zaroorat nahi. Khaane ki mez hi uski taaliyan hain.",
+      "c1.q2":    "Chamatkaar pe bharosa mat kar, mere pe kar.",
+      "c1.h2":    "Doosri Line",
+      "c1.p2":    "Chamatkaar kuch na karne ka ek khoobsurat bahana hai. Woh na anushasan maangta hai, na dhairya, na skill. Bharosa uska ulta hai — yeh ek vaada hai jis par kisi ka naam likha hota hai. Yeh line seedhi baat kehti hai: mujhse mat kaho ki kismat pe bharosa karun. Mujhse kaho ki us kaam pe bharosa karun jo time pe aata hai, har baar, bina kisi ki nigraani ke.",
+      "c1.q3":    "Aaj ki raat ki kadar kar, kal ujaala hai.",
+      "c1.h3":    "Teesri Line",
+      "c1.p3":    "Aaj ki raat pehle se hi yahan hai. Ujaala sirf ek vaada hai. Zyadatar log present ko kisi better present ke intezaar me guzaar dete hain, aur jab woh better pal aata hai, tab tak woh thaharna bhool chuke hote hain. Yeh line ek khamosh nirdesh hai: jo tumhare paas hai, use tab tak thaame rakho jab tak hai. Subah aayegi — par yeh raat lautkar nahi aayegi.",
+      "c1.end":   "— Chapter One ka ant —",
+      "nav.next1":"Aage — The Psychology of Money →",
 
-    drawerEl = document.createElement("div");
-    drawerEl.className = "lang-drawer";
-    drawerEl.id = "langDrawer";
-    drawerEl.setAttribute("aria-hidden", "true");
-    drawerEl.setAttribute("role", "dialog");
-    drawerEl.setAttribute("aria-label", "Choose a language");
-    drawerEl.innerHTML =
-      '<div class="drawer-inner">' +
-        '<div class="drawer-head">' +
-          "<div>" +
-            '<h2 class="drawer-title">Choose your language</h2>' +
-            '<p class="drawer-sub">20 world languages &middot; 30 Indian languages</p>' +
-          "</div>" +
-          '<button type="button" class="drawer-close" aria-label="Close">&#10005;</button>' +
-        "</div>" +
-        '<div class="drawer-search">' +
-          '<input id="langSearch" type="text" autocomplete="off" ' +
-                 'placeholder="Search — हिन्दी, French, தமிழ், বাংলা…" />' +
-        "</div>" +
-        '<section class="lang-group">' +
-          '<h3 class="group-title">World <span>20</span></h3>' +
-          '<div class="chip-grid" data-group="world"></div>' +
-        "</section>" +
-        '<section class="lang-group">' +
-          '<h3 class="group-title">India <span>30</span></h3>' +
-          '<div class="chip-grid" data-group="india"></div>' +
-        "</section>" +
-      "</div>";
+      "c2.label": "Chapter Two",
+      "c2.title": "Paison Ka Manovigyan",
+      "c2.q1":    "Paison ke maamle me achha karna is baat se kam juda hai ki tum kitne smart ho, aur is baat se zyada juda hai ki tum kaisa behave karte ho.",
+      "c2.p1":    "Paisa maths ki problem nahi hai. Yeh behaviour ki problem hai jisne maths ka chola pehen rakha hai. Ek hi salary, ek hi sheher, ek hi padhai wale do log chalees saal alag-alag pahunch sakte hain — isliye nahi ki koi zyada hoshiyaar tha, balki isliye ki kisi ne tab alag bartaav kiya jab koi dekh nahi raha tha.",
+      "c2.h1":    "Gaadi Wala Aadmi",
+      "c2.p2":    "Koi bhi mehngi gaadi me baithe aadmi ko dekhkar yeh nahi sochta ki 'woh impressive hai.' Log use dekhkar yeh sochte hain, 'agar woh gaadi mere paas hoti, toh log mujhe aise dekhte.' Gaadi kabhi baat nahi thi. Gaadi ek khwahish hai jo galat aadmi pe lagi hai. Daulat woh hai jo tum nahi dekhte — woh paisa jo kharch nahi hua, woh cheez jo khareedi nahi gayi, woh saal jo chupchaap beetne diye gaye.",
+      "c2.h2":    "Kismat aur Risk Sage Bhai Hain",
+      "c2.p3":    "Dono sachche hain. Dono adrishya hain. Dono woh hisse hain jinko koi headline me nahi daalta. Jo kismat ka zikr kiye bina success samjhaye, ya risk ka zikr kiye bina failure — woh tumhe ek kahani suna raha hai, sach nahi. Asli sawaal yeh kabhi nahi ki 'kya woh aadmi sahi tha?' Asli sawaal yeh hai ki 'usme se kitna dohraya ja sakta hai?'",
+      "c2.q2":    "Bas itna hi koi number nahi hai. Yeh ek faisla hai.",
+      "c2.h3":    "Bas Itna Hi",
+      "c2.p4":    "Koi aisa number nahi jis pe mann achaanak keh de, 'yeh kaafi hai.' Seedhi kabhi khatam nahi hoti; woh sirf oonchi hoti jaati hai aur zameen se door. Isliye insaan ko khud lakeer kheeni padti hai — ek baar, saaf-saaf, zor se — aur phir zindagi bhar us lakeer ko bachana padta hai. Us lakeer ka naam hai — bas itna hi. Uske oopar sab mahatvakanksha hai. Uske neeche sab darr hai.",
+      "c2.h4":    "Sabse Taaqatwar Shakti Hai — Samay",
+      "c2.p5":    "Paise me sabse badi shakti return nahi hai. Woh hai saal. Tees saal tak tika ek sadharan return paanch saal tak tike ek shandar return ko haraa deta hai. Isliye zyadatar logon ka sabse taaqatwar financial faisla boring hota hai: jaldi shuru karo, use akela chhod do, aur compounding ko woh kaam karne do jo koi salary nahi kar sakti.",
+      "c2.q3":    "Paisa jo sabse ooncha dividend deta hai, woh hai apne samay pe aazadi.",
+      "c2.h5":    "Aazadi",
+      "c2.p6":    "Paise ka sabse behtareen inaam koi gaadi, ghar ya ghadi nahi. Woh yeh hai ki subah utho aur tay karo ki din kaisa dikhega. Yahi asli dividend hai. Baaki sab packaging hai.",
+      "c2.end":   "— Chapter Two ka ant —",
+      "nav.prev1":"← Pichla — Sab Kuch Family Ke Liye Hai",
+      "nav.next2":"Aage — Atomic Habits →",
 
-    document.body.appendChild(drawerEl);
+      "c3.label": "Chapter Three",
+      "c3.title": "Atomic Habits",
+      "c3.q1":    "Tum apne goals ke level tak nahi uthte. Tum apne system ke level tak girte ho.",
+      "c3.p1":    "Goals sabke hote hain. January me gym goals se bhara hota hai aur March tak khaali. Jo insaan June me bhi wahan khada milta hai, use motivation nahi alag karti — use ek system alag karta hai: ek time, ek jagah, darwaze ke paas pehle se bag pack. Goals direction tay karte hain. System speed tay karta hai.",
+      "c3.h1":    "Ek Percent",
+      "c3.p2":    "Ek percent better aaj adrishya hai. Saal bhar me yeh pehchana bhi nahi jaata. Yahi poori chaal hai, aur yahi poori problem bhi: compounding se sudhaar bahut der tak kuch nahi lagta, aur phir kismat jaisa lagta hai. Maths nahi badla. Dhairya badla hai.",
+      "c3.h2":    "Ghaati",
+      "c3.p3":    "Zyadatar results der se aate hain. Tum kaam karte ho aur kuch nahi hota. Phir karte ho aur kuch nahi hota. Yahi boring beech woh jagah hai jahan se lagbhag sab log chale jaate hain — isliye nahi ki tareeka fail hua, balki isliye ki woh niraasha ki ghaati me khade the aur use dead end samajh baithe.",
+      "c3.q2":    "Har kaam us insaan ke liye ek vote hai jo tum banna chahte ho.",
+      "c3.h3":    "Result Se Pehle Pehchaan",
+      "c3.p4":    "Badalne ke do raaste hain. Tum result paane ki koshish kar sakte ho — ya tum ek kism ke insaan banne ki koshish kar sakte ho. Pehla result aate hi khatam ho jaata hai. Doosra chalta rehta hai, kyunki uska koi finish line nahi. Har chhota kaam ek vote hai. Koi akela vote chunav tay nahi karta, par votes milkar ek 'khud' banate hain.",
+      "c3.h4":    "Chaar Kanoon",
+      "c3.p5":    "Saaf banao: aadat ke liye ek time aur ek jagah honi chahiye, warna woh ek khwahish hai. Attractive banao: jo agla karna hai use us cheez ke saath rakho jo tumhe pehle se pasand hai. Aasaan banao: ragad itni ghatao ki shuru karne me kuch bhi na lage. Santoshjanak banao: jo sazaa deta hai woh chhoot jaata hai; jo inaam deta hai woh dohraya jaata hai.",
+      "c3.h5":    "Mahaul Willpower Ko Harata Hai",
+      "c3.p6":    "Discipline ki bahut tareef hoti hai. Design ki bahut kam. Jo ghar me cigarette nahi rakhta woh usse mazboot nahi jo daraz me rakhta hai — usne bas zindagi is tarah bichhayi hai ki ladaai ladni hi na pade. Kamra badlo, behaviour kamre ke peechhe-peechhe aayega.",
+      "c3.end":   "— Chapter Three ka ant —",
+      "nav.prev2":"← Pichla — Paison Ka Manovigyan"
+    },
 
-    const grids = {
-      world: $('.chip-grid[data-group="world"]', drawerEl),
-      india: $('.chip-grid[data-group="india"]', drawerEl)
-    };
+    /* --------------------------------------------------------- BENGALI */
+    bn: {
+      "brand.title": "পরিবারের সংবিধান",
+      "brand.sub":   "জীবনের কঠিন শিক্ষার একটি ছোট বই",
 
-    const counters = { world: 0, india: 0 };
-    LANGUAGES.forEach(function (lang) {
-      const grid = grids[lang.group];
-      if (!grid) return;
-      grid.insertAdjacentHTML("beforeend", chipMarkup(lang, counters[lang.group]++));
-    });
+      "drawer.title": "ভাষা বেছে নিন",
+      "drawer.sub":   "সম্পূর্ণ অনুবাদ — প্রতিটি বাক্য, শিরোনাম, বোতাম",
+      "drawer.search": "ভাষা খুঁজুন…",
 
-    searchEl = $("#langSearch", drawerEl);
-
-    drawerEl.addEventListener("click", function (e) {
-      if (e.target.closest(".drawer-close")) { closeDrawer(); return; }
-      const chip = e.target.closest(".chip");
-      if (!chip) return;
-      applyLanguage(chip.dataset.code);
-      closeDrawer();
-    });
-
-    scrimEl.addEventListener("click", closeDrawer);
-
-    if (searchEl) {
-      searchEl.addEventListener("input", function () {
-        const q = searchEl.value.trim().toLowerCase();
-        $$(".chip", drawerEl).forEach(function (chip) {
-          const lang = byCode(chip.dataset.code);
-          if (!lang) return;
-          const haystack = (lang.native + " " + lang.name + " " + lang.code).toLowerCase();
-          chip.hidden = q.length > 0 && haystack.indexOf(q) === -1;
-        });
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------ open / close */
-
-  function openDrawer() {
-    if (!drawerEl) return;
-    drawerEl.classList.add("is-open");
-    drawerEl.setAttribute("aria-hidden", "false");
-    scrimEl.classList.add("is-open");
-    document.body.classList.add("no-scroll");
-    if (triggerEl) triggerEl.setAttribute("aria-expanded", "true");
-
-    const active = $(".chip.is-active", drawerEl);
-    if (active) {
-      active.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }
-    if (searchEl) {
-      searchEl.value = "";
-      $$(".chip", drawerEl).forEach(function (c) { c.hidden = false; });
-    }
-  }
-
-  function closeDrawer() {
-    if (!drawerEl) return;
-    drawerEl.classList.remove("is-open");
-    drawerEl.setAttribute("aria-hidden", "true");
-    scrimEl.classList.remove("is-open");
-    document.body.classList.remove("no-scroll");
-    if (triggerEl) triggerEl.setAttribute("aria-expanded", "false");
-  }
-
-  function toggleDrawer() {
-    if (drawerEl && drawerEl.classList.contains("is-open")) closeDrawer();
-    else openDrawer();
-  }
-
-  /* -------------------------------------------------------- apply a language */
-
-  function applyLanguage(code, opts) {
-    opts = opts || {};
-    const lang = byCode(code) || englishLang();
-    currentCode = lang.code;
-
-    const quotes = quotesFor(lang);
-
-    $$("[data-quote]").forEach(function (el) {
-      const index = parseInt(el.dataset.quote, 10) || 0;
-      const target = el.querySelector(".q-text");
-      if (!target) return;
-      const text = quotes[index] || englishLang().quotes[index];
-      if (target.textContent.trim() === text) return;
-
-      target.style.transition = "opacity .18s ease";
-      target.style.opacity = "0";
-      window.setTimeout(function () {
-        target.textContent = text;
-        target.style.opacity = "1";
-      }, 160);
-    });
-
-    const label = $("#currentLangLabel");
-    if (label) label.textContent = lang.native + " · " + lang.name;
-
-    document.documentElement.setAttribute("lang", lang.code);
-    document.documentElement.setAttribute("data-lang", lang.code);
-    if (lang.group === "india") document.documentElement.setAttribute("dir", "ltr");
-    if (lang.code === "ar" || lang.code === "ur" || lang.code === "sd" || lang.code === "ks" || lang.code === "he") {
-      document.documentElement.setAttribute("dir", "rtl");
-    } else {
-      document.documentElement.setAttribute("dir", "ltr");
-    }
-
-    $$(".lang-pill").forEach(function (pill) {
-      const on = pill.dataset.code === lang.code;
-      pill.classList.toggle("is-active", on);
-      if (on && opts.scrollIntoView !== false && capsuleEl) {
-        const offset = pill.offsetLeft - capsuleEl.clientWidth / 2 + pill.clientWidth / 2;
-        capsuleEl.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
-      }
-    });
-
-    $$(".chip").forEach(function (chip) {
-      chip.classList.toggle("is-active", chip.dataset.code === lang.code);
-    });
-
-    storeSet(lang.code);
-  }
-
-  /* ------------------------------------------------------------------- init */
-
-  function init() {
-    buildCapsule();
-    buildDrawer();
-
-    triggerEl = $("#translatorBtn");
-    if (triggerEl) {
-      triggerEl.addEventListener("click", function (e) {
-        e.preventDefault();
-        toggleDrawer();
-      });
-    }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
-    });
-
-    const saved = storeGet();
-    applyLanguage(saved && byCode(saved) ? saved : DEFAULT_CODE, { scrollIntoView: false });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-
-  /* expose for debugging only */
-  window.FamilyCode = {
-    languages: LANGUAGES,
-    setLanguage: applyLanguage,
-    open: openDrawer,
-    close: closeDrawer
-  };
-})();
+      "c1.label": "প্রথম অধ্যায়",
+      "c1.title": "সবকিছু পরিবারের জন্য",
+      "c1.q1":    "সবকিছু পরিবারের জন্য, পরিবার সবার আগে।",
+      "c1.h1":    "প্রথম লাইন",
+      "c1.p1":    "প্রতিটি ঘণ্টার কাজ, প্রতিটি ঘণ্টার অপেক্ষা, অন্ধকারে নেওয়া প্রতিটি নীরব ঝুঁকি — সবকিছু একটাই ঠিকানার দিকে ইশারা করে: পরিবার। এটা বলার ফ্যাশনের কারণে নয়, বরং এই কারণে যে যখন সবকিছু হারিয়ে যায়, তখনও যা দাঁড়িয়ে থাকে, সেটাই। যে মানুষ পরিবারের জন্য কাজ করে তার হাততালির দরকার নেই। খাবার টেবিলই তার হাততালি।",
+      "c1.q2":    "অলৌকিকতায় বিশ্বাস করো না, আমাকে বিশ্বাস করো।",
+      "c1.h2":    "দ্বিতীয় লাইন",
+      "c1.p2":    "অলৌকিকতা কিছু না করার একটি সুন্দর অজুহাত। এটি কোনো শৃঙ্খলা চায় না, ধৈর্য চায় না, দক্ষতাও চায় না। বিশ্বাস তার উল্টো — এটি একটি প্রতিশ্রুতি যাতে কারও নাম লেখা থাকে। এই লাইন সোজা কথা বলে: আমাকে বলো না ভাগ্যে বিশ্বাস করতে। আমাকে বলো সেই কাজে বিশ্বাস করতে যা সময়মতো আসে, প্রতিবার, কারও নজরদারি ছাড়াই।",
+      "c1.q3":    "আজকের রাতটাকে মূল্য দাও, কাল ভোর হবে।",
+      "c1.h3":    "তৃতীয় লাইন",
+      "c1.p3":    "আজকের রাত ইতিমধ্যেই এখানে। ভোর শুধু একটি প্রতিশ্রুতি। বেশিরভাগ মানুষ বর্তমানকে আরও ভালো বর্তমানের অপেক্ষায় কাটিয়ে দেয়, আর যখন সেই ভালো মুহূর্ত আসে, তখন তারা স্থির থাকতে ভুলে যায়। এই লাইন একটি নীরব নির্দেশ: যা তোমার আছে তা যতদিন আছে ধরে রাখো। সকাল আসবে — কিন্তু
