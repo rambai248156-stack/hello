@@ -231,4 +231,347 @@
       "c1.p2":    "অলৌকিকতা কিছু না করার একটি সুন্দর অজুহাত। এটি কোনো শৃঙ্খলা চায় না, ধৈর্য চায় না, দক্ষতাও চায় না। বিশ্বাস তার উল্টো — এটি একটি প্রতিশ্রুতি যাতে কারও নাম লেখা থাকে। এই লাইন সোজা কথা বলে: আমাকে বলো না ভাগ্যে বিশ্বাস করতে। আমাকে বলো সেই কাজে বিশ্বাস করতে যা সময়মতো আসে, প্রতিবার, কারও নজরদারি ছাড়াই।",
       "c1.q3":    "আজকের রাতটাকে মূল্য দাও, কাল ভোর হবে।",
       "c1.h3":    "তৃতীয় লাইন",
-      "c1.p3":    "আজকের রাত ইতিমধ্যেই এখানে। ভোর শুধু একটি প্রতিশ্রুতি। বেশিরভাগ মানুষ বর্তমানকে আরও ভালো বর্তমানের অপেক্ষায় কাটিয়ে দেয়, আর যখন সেই ভালো মুহূর্ত আসে, তখন তারা স্থির থাকতে ভুলে যায়। এই লাইন একটি নীরব নির্দেশ: যা তোমার আছে তা যতদিন আছে ধরে রাখো। সকাল আসবে — কিন্তু
+      "c1.p3":    "আজকের রাত ইতিমধ্যেই এখানে। ভোর শুধু একটি প্রতিশ্রুতি। বেশিরভাগ মানুষ বর্তমানকে আরও ভালো বর্তমানের অপেক্ষায় কাটিয়ে দেয়, আর যখন সেই ভালো মুহূর্ত আসে, তখন তারা স্থির থাকতে ভুলে যায়। এই লাইন একটি নীরব নির্দেশ: যা তোমার আছে তা যতদিন আছে ধরে রাখো। সকাল আসবে — কিন্তু এই রাত ফিরে আসবে না।",
+      "c1.end":   "— প্রথম অধ্যায়ের সমাপ্তি —",
+      "nav.next1":"পরবর্তী — টাকার মনোবিজ্ঞান →",
+
+      "c2.label": "দ্বিতীয় অধ্যায়",
+      "c2.title": "টাকার মনোবিজ্ঞান",
+      "c2.q1":    "টাকার ব্যাপারে ভালো করা তোমার কতটা বুদ্ধিমান তার সাথে কম সম্পর্কিত, এবং তুমি কীভাবে আচরণ করো তার সাথে অনেক বেশি সম্পর্কিত।",
+      "c2.p1":    "টাকা গণিতের সমস্যা নয়। এটি আচরণের সমস্যা যা গণিতের পোশাক পরে আছে। একই বেতন, একই শহর, একই শিক্ষার দুই ব্যক্তি চল্লিশ বছর আলাদা হয়ে যেতে পারে — এজন্য নয় যে কেউ বেশি বুদ্ধিমান ছিল, বরং এজন্য যে কেউ তখন আলাদা আচরণ করেছিল যখন কেউ দেখছিল না।",
+      "c2.h1":    "গাড়ির লোকটি",
+      "c2.p2":    "দামি গাড়িতে বসা লোককে দেখে কেউ ভাবে না যে 'সে দুর্দান্ত।' লোকে তাকে দেখে ভাবে, 'যদি আমার কাছে সেই গাড়ি থাকত, তবে লোকে আমাকে এমন দেখত।' গাড়ি কখনই মূল কথা নয়। গাড়ি একটি ইচ্ছা যা ভুল মানুষের দিকে তাক করা। সম্পদ হল যা তুমি দেখো না — যে টাকা খরচ হয়নি, যে জিনিস কেনা হয়নি, যে বছরগুলো চুপচাপ কাটতে দেওয়া হয়েছে।",
+      "c2.h2":    "ভাগ্য আর ঝুঁকি সহোদর",
+      "c2.p3":    "দুটোই সত্যি। দুটোই অদৃশ্য। দুটোই সেই অংশ যা কেউ শিরোনামে রাখে না। যে ভাগ্যের কথা না বলে সাফল্য বোঝায়, বা ঝুঁকির কথা না বলে ব্যর্থতা — সে তোমাকে গল্প শোনাচ্ছে, সত্য নয়। আসল প্রশ্ন কখনই 'সে কি ঠিক ছিল?' নয়। আসল প্রশ্ন 'এর কতটা পুনরাবৃত্তিযোগ্য ছিল?'",
+      "c2.q2":    "যথেষ্ট কোনো সংখ্যা নয়। এটি একটি সিদ্ধান্ত।",
+      "c2.h3":    "যথেষ্ট",
+      "c2.p4":    "কোনো এমন সংখ্যা নেই যেখানে মন হঠাৎ বলে, 'এটাই যথেষ্ট।' মই কখনও শেষ হয় না; শুধু উঁচু হয় আর মাটি থেকে দূরে। তাই মানুষকে নিজেই রেখা টানতে হয় — একবার, স্পষ্টভাবে, জোরে — তারপর সারা জীবন সেই রেখা বাঁচাতে হয়। সেই রেখার নাম যথেষ্ট। তার উপরে সব উচ্চাকাঙ্ক্ষা। তার নিচে সব ভয়।",
+      "c2.h4":    "সবচেয়ে শক্তিশালী শক্তি — সময়",
+      "c2.p5":    "টাকার সবচেয়ে বড় শক্তি রিটার্ন নয়। এটি বছর। ত্রিশ বছর টিকে থাকা একটি সাধারণ রিটার্ন পাঁচ বছর টিকে থাকা একটি দুর্দান্ত রিটার্নকে হারিয়ে দেয়। এইজন্যই বেশিরভাগ মানুষের সবচেয়ে শক্তিশালী আর্থিক সিদ্ধান্ত বিরক্তিকর: তাড়াতাড়ি শুরু করো, তাকে একা ছেড়ে দাও, এবং চক্রবৃদ্ধিকে সেই কাজ করতে দাও যা কোনো বেতন করতে পারে না।",
+      "c2.q3":    "টাকা যে সবচেয়ে উঁচু লভ্যাংশ দেয়, তা হলো নিজের সময়ের উপর স্বাধীনতা।",
+      "c2.h5":    "স্বাধীনতা",
+      "c2.p6":    "টাকার সেরা পুরস্কার কোনো গাড়ি, বাড়ি বা ঘড়ি নয়। এটি হল সকালে উঠে দিন কেমন দেখাবে তা ঠিক করার ক্ষমতা। এটাই আসল লভ্যাংশ। বাকি সব প্যাকেজিং।",
+      "c2.end":   "— দ্বিতীয় অধ্যায়ের সমাপ্তি —",
+      "nav.prev1":"← আগের — সবকিছু পরিবারের জন্য",
+      "nav.next2":"পরবর্তী — অ্যাটমিক হ্যাবিটস →",
+
+      "c3.label": "তৃতীয় অধ্যায়",
+      "c3.title": "অ্যাটমিক হ্যাবিটস",
+      "c3.q1":    "তুমি তোমার লক্ষ্যের স্তরে ওঠো না। তুমি তোমার সিস্টেমের স্তরে নেমে যাও।",
+      "c3.p1":    "সবারই লক্ষ্য থাকে। জানুয়ারিতে জিম লক্ষ্যে ভরা আর মার্চের মধ্যে খালি। যে মানুষ জুনেও সেখানে দাঁড়িয়ে থাকে, তাকে প্রেরণা আলাদা করে না — তাকে একটি সিস্টেম আলাদা করে: একটি সময়, একটি জায়গা, দরজার পাশে আগেই প্যাক করা ব্যাগ। লক্ষ্য দিক ঠিক করে। সিস্টেম গতি ঠিক করে।",
+      "c3.h1":    "এক শতাংশ",
+      "c3.p2":    "এক শতাংশ ভালো আজ অদৃশ্য। এক বছরে এটি চেনাও যায় না। এটাই পুরো কৌশল, এবং এটাই পুরো সমস্যাও: চক্রবৃদ্ধিতে উন্নতি অনেকক্ষণ কিছুই মনে হয় না, তারপর ভাগ্যের মতো মনে হয়। গণিত বদলায়নি। ধৈর্য বদলেছে।",
+      "c3.h2":    "উপত্যকা",
+      "c3.p3":    "বেশিরভাগ ফল দেরিতে আসে। তুমি কাজ করো আর কিছুই হয় না। আবার করো আর কিছুই হয় না। এই একঘেয়ে মাঝখানটাই সেই জায়গা যেখান থেকে প্রায় সবাই চলে যায় — এজন্য নয় যে পদ্ধতি ব্যর্থ হয়েছে, বরং এজন্য যে তারা হতাশার উপত্যকায় দাঁড়িয়ে ছিল আর সেটাকে মৃত শেষ ভেবে বসেছিল।",
+      "c3.q2":    "প্রতিটি কাজ সেই মানুষের জন্য একটি ভোট যা তুমি হতে চাও।",
+      "c3.h3":    "ফলের আগে পরিচয়",
+      "c3.p4":    "বদলানোর দুটি পথ আছে। তুমি ফল পেতে চেষ্টা করতে পারো — বা তুমি এক ধরনের মানুষ হতে চেষ্টা করতে পারো। প্রথমটি ফল আসামাত্র শেষ হয়। দ্বিতীয়টি চলতে থাকে, কারণ এর কোনো ফিনিশ লাইন নেই। প্রতিটি ছোট কাজ একটি ব্যালট। কোনো একক ভোট নির্বাচন ঠিক করে না, কিন্তু ভোটগুলো মিলে একটি 'আমি' তৈরি করে।",
+      "c3.h4":    "চারটি আইন",
+      "c3.p5":    "স্পষ্ট করো: অভ্যাসের একটি সময় আর একটি জায়গা থাকা দরকার, নাহলে সেটা একটি ইচ্ছা। আকর্ষণীয় করো: যা পরবর্তী করতে হবে তা তার সাথে রাখো যা তুমি ইতিমধ্যেই করতে চাও। সহজ করো: ঘর্ষণ এতটা কমানো যাতে শুরু করতে কিছুই লাগে না। সন্তোষজনক করো: যা শাস্তি দেয় তা পরিত্যক্ত হয়; যা পুরস্কার দেয় তা পুনরাবৃত্ত হয়।",
+      "c3.h5":    "পরিবেশ ইচ্ছাশক্তিকে হারায়",
+      "c3.p6":    "শৃঙ্খলার খুব প্রশংসা হয়। ডিজাইনের খুব কম। যে ঘরে সিগারেট রাখে না সে তার চেয়ে শক্তিশালী নয় যে ড্রয়ারে রাখে — সে শুধু জীবন এমনভাবে সাজিয়েছে যে লড়াই করতে না হয়। ঘর বদলাও, আচরণ ঘরের পিছনে আসবে।",
+      "c3.end":   "— তৃতীয় অধ্যায়ের সমাপ্তি —",
+      "nav.prev2":"← আগের — টাকার মনোবিজ্ঞান"
+    },
+
+    /* -------------------------------------------------------- BHOJPURI */
+    bho: {
+      "brand.title": "परिवार के संविधान",
+      "brand.sub":   "जिनगी के कड़ा सबक के एगो छोट किताब",
+
+      "drawer.title": "भाषा चुनीं",
+      "drawer.sub":   "पूरा अनुवाद — हर बाक्य, हर शीर्षक, हर बटन",
+      "drawer.search": "भाषा खोजीं…",
+
+      "c1.label": "अध्याय एक",
+      "c1.title": "सब कुछ परिवार खातिर बा",
+      "c1.q1":    "सब कुछ परिवार खातिर बा, परिवार सबसे पहिले।",
+      "c1.h1":    "पहिली लाइन",
+      "c1.p1":    "हर घंटा के मेहनत, हर घंटा के इंतजार, अँधेरा में लिहल गइल हर चुपचाप जोखिम — सब एकही पता के ओर इशारा करेला: परिवार। एही से ना कि ई कहल फैशन बा, बल्कि एही से कि जब बाकी सब कुछ छूट जाला, तबहू जवन खड़ा रहेला, उहे बा। परिवार खातिर काम करे वाला आदमी के ताली के जरूरत ना होला। खाना के मेजही ओकर ताली बा।",
+      "c1.q2":    "चमत्कार पर भरोसा मत कर, हमरा पर कर।",
+      "c1.h2":    "दूसरी लाइन",
+      "c1.p2":    "चमत्कार कुछ ना करे के एगो सुंदर बहाना ह। ऊ ना अनुशासन माँगेला, ना धैर्य, ना कौशल। भरोसा ओकर उल्टा ह — ई एगो वादा ह जेकरा पर कवनो के नाँव लिखल होला। ई लाइन सीधा बात कहेला: हमरा से मत कह कि किस्मत पर भरोसा करीं। हमरा से कह कि ओह काम पर भरोसा करीं जवन समय पर आवेला, हर बेर, बिना कवनो के निगरानी के।",
+      "c1.q3":    "आज के रात के कदर कर, काल्हू उजियारा बा।",
+      "c1.h3":    "तीसरी लाइन",
+      "c1.p3":    "आज के रात पहिले से ही इहाँ बा। उजियारा खाली एगो वादा ह। ज्यादातर लोग वर्तमान के कवनो बेहतर वर्तमान के इंतजार में गुजार देला, आ जब ऊ बेहतर पल आवेला, तब तक ऊ ठहरे के भूल चुकल होखेला। ई लाइन एगो चुपचाप निर्देश ह: जवन तोहरा पास बा, ओकरा तब तक धर के रख जब तक बा। सुबह आई — बाकिर ई रात लौट के ना आई।",
+      "c1.end":   "— अध्याय एक के अंत —",
+      "nav.next1":"आगे — पइसा के मनोविज्ञान →",
+
+      "c2.label": "अध्याय दो",
+      "c2.title": "पइसा के मनोविज्ञान",
+      "c2.q1":    "पइसा के मामला में बढ़िया करना एकरा से कम जुड़ल बा कि तू कतना स्मार्ट बाड़ू, आ एकरा से ज्यादा जुड़ल बा कि तू कइसे बर्ताव करेलू।",
+      "c2.p1":    "पइसा गणित के समस्या ना ह। ई बर्ताव के समस्या ह जे गणित के चोला पहिरल बा। एकही तनख्वाह, एकही शहर, एकही पढ़ाई वाला दू लोग चालीस साल अलग-अलग पहुँच सकेला — एही से ना कि कवनो ज्यादा होशियार रहे, बल्कि एही से कि कवनो तब अलग बर्ताव कइलस जब कवनो देख ना रहल रहे।",
+      "c2.h1":    "गाड़ी वाला आदमी",
+      "c2.p2":    "कवनो महंगी गाड़ी में बइठल आदमी के देख के ई ना सोचेला कि 'ऊ प्रभावशाली बा।' लोग ओकरा देख के ई सोचेला, 'अगर ऊ गाड़ी हमरा पास होत, त ओकरा लोग हमरा अइसे देखत।' गाड़ी कभी बात ना रहे। गाड़ी एगो ख्वाहिश ह जे गलत आदमी पर लागल बा। दौलत ऊ बा जवन तू ना देखेलू — ऊ पइसा जवन खर्च ना भइल, ऊ चीज जवन खरीदल ना गइल, ऊ साल जवन चुपचाप बीते दिहल गइल।",
+      "c2.h2":    "किस्मत आ जोखिम सगे भाई बाड़ें",
+      "c2.p3":    "दुनो सच्चा बाड़ें। दुनो अदृश्य बाड़ें। दुनो ऊ हिस्सा बाड़ें जिनकरा कवनो सुर्खी में ना डालेला। जे किस्मत के जिक्र कइले बिना सफलता समझावे, या जे जोखिम के जिक्र कइले बिना नाकामी — ऊ तोहरा एगो कहानी सुना रहल बा, सच ना। असली सवाल ई कभी ना कि 'ऊ आदमी ठीक रहे?' असली सवाल ई ह कि 'ओकरा में से कतना दोहरावल जा सकेला?'",
+      "c2.q2":    "बस इतना ही कवनो आंकड़ा ना ह। ई एगो फैसला ह।",
+      "c2.h3":    "बस इतना ही",
+      "c2.p4":    "कवनो अइसन आंकड़ा ना जेकरा पर मन अचानक कह दे, 'ई काफी बा।' सीढ़ी कभी खतम ना होले; ऊ खाली ऊँच होत जाले आ जमीन से दूर। एही से इंसान के खुद लकीर खींचे पड़ेला — एक बेर, साफ-साफ, जोर से — आ फेर जिनगी भर ओह लकीर के बचावे पड़ेला। ओह लकीर के नाँव ह — बस इतना ही। ओकर ऊपर सब महत्वाकांक्षा बा। ओकर नीचे सब डर बा।",
+      "c2.h4":    "सबसे ताकतवर शक्ति ह — समय",
+      "c2.p5":    "पइसा में सबसे बड़ी शक्ति रिटर्न ना ह। ऊ साल ह। तीस साल तक टिकल एगो साधारण रिटर्न पाँच साल तक टिकल एगो शानदार रिटर्न के हरा देला। एही से ज्यादातर लोगन के सबसे ताकतवर आर्थिक फैसला बोरिंग होला: जल्दी शुरू कर, ओकरा अकेल छोड़ दे, आ कंपाउंडिंग के ऊ काम करे दे जवन कवनो तनख्वाह ना कर सके।",
+      "c2.q3":    "पइसा जवन सबसे ऊँच लाभांश देला, ऊ ह — अपने समय पर आजादी।",
+      "c2.h5":    "आजादी",
+      "c2.p6":    "पइसा के सबसे बढ़िया इनाम कवनो गाड़ी, घर या घड़ी ना ह। ऊ ई ह कि सुबह उठ आ तय कर कि दिन कइसन लागे। एही असली लाभांश ह। बाकी सब पैकेजिंग ह।",
+      "c2.end":   "— अध्याय दो के अंत —",
+      "nav.prev1":"← पिछला — सब कुछ परिवार खातिर बा",
+      "nav.next2":"आगे — एटॉमिक हैबिट्स →",
+
+      "c3.label": "अध्याय तीन",
+      "c3.title": "एटॉमिक हैबिट्स",
+      "c3.q1":    "तू अपने लक्ष्य के स्तर तक ना उठेलू। तू अपने सिस्टम के स्तर तक गिरेलू।",
+      "c3.p1":    "लक्ष्य सबके होला। जनवरी में जिम लक्ष्य से भरल होला आ मार्च तक खाली। जवन इंसान जून में भी इहाँ खड़ा मिलेला, ओकरा प्रेरणा ना अलग करेला — ओकरा एगो सिस्टम अलग करेला: एगो समय, एगो जगह, दरवाजा के लगे पहिले से बैग पैक। लक्ष्य दिशा तय करेला। सिस्टम गति तय करेला।",
+      "c3.h1":    "एक परसेंट",
+      "c3.p2":    "एक परसेंट बढ़िया आज अदृश्य बा। साल भर में ई पहचानल भी ना जाला। ईहे पूरी चाल ह, आ ईहे पूरी समस्या भी: कंपाउंडिंग से सुधार बहुत देर तक कुछ ना लागे, आ फेर किस्मत जइसन लागे। गणित ना बदलल। धैर्य बदलल बा।",
+      "c3.h2":    "घाटी",
+      "c3.p3":    "ज्यादातर नतीजा देर से आवेला। तू काम करेलू आ कुछ ना होला। फेर करेलू आ कुछ ना होला। ईहे बोरिंग बीच ऊ जगह ह जहाँ से लगभग सब लोग चल जाला — एही से ना कि तरीका फेल भइल, बल्कि एही से कि ऊ निराशा के घाटी में खड़ा रहे आ ओकरा मृत अंत समझ बइठल।",
+      "c3.q2":    "हर काम ओह इंसान खातिर एगो वोट ह जवन तू बने चाहत बाड़ू।",
+      "c3.h3":    "नतीजा से पहिले पहचान",
+      "c3.p4":    "बदले के दू रास्ता बाड़ें। तू नतीजा पावे के कोशिश कर सकेलू — या तू एगो किसिम के इंसान बने के कोशिश कर सकेलू। पहिलका नतीजा आवे साथे खतम हो जाला। दूसरका चलत रहेला, काहे कि ओकर कवनो फिनिश लाइन ना ह। हर छोट काम एगो वोट ह। कवनो एकेला वोट चुनाव तय ना करेला, बाकिर वोट मिलके एगो 'खुद' बनावेलें।",
+      "c3.h4":    "चारि कानून",
+      "c3.p5":    "साफ बनाव: आदत खातिर एगो समय आ एगो जगह होखे के चाहीं, नाहीं त ऊ एगो ख्वाहिश ह। आकर्षक बनाव: जवन अगिला करे के बा ओकरा ओह चीज के साथे रख जवन तोहरा पहिले से पसंद बा। आसान बनाव: रगड़ इतना घटाव कि शुरू करे में कुछ ना लागे। संतोषजनक बनाव: जवन सजा देला ऊ छूट जाला; जवन इनाम देला ऊ दोहरावल जाला।",
+      "c3.h5":    "माहौल इच्छाशक्ति के हरावेला",
+      "c3.p6":    "अनुशासन के बहुत तारीफ होला। डिजाइन के बहुत कम। जे घर में सिगरेट ना रखेला ऊ ओकरा से मजबूत ना ह जे दराज में रखेला — ऊ बस जिनगी अइसे बिछइलस कि लड़ाई लड़े के ना पड़े। कमरा बदल, बर्ताव कमरा के पीछे-पीछे आई।",
+      "c3.end":   "— अध्याय तीन के अंत —",
+      "nav.prev2":"← पिछला — पइसा के मनोविज्ञान"
+    }
+  };
+
+  /* ============================ ENGINE ============================== */
+
+  const $  = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  };
+
+  const STORAGE = "tfc.lang";
+  const FALLBACK = "en";
+
+  function getSaved() {
+    try { return localStorage.getItem(STORAGE); } catch (e) { return null; }
+  }
+  function setSaved(code) {
+    try { localStorage.setItem(STORAGE, code); } catch (e) { /* ignore */ }
+  }
+  function byCode(code) {
+    for (var i = 0; i < LANGUAGES.length; i++) {
+      if (LANGUAGES[i].code === code) return LANGUAGES[i];
+    }
+    return null;
+  }
+
+  /* ---- translate a single key, with English fallback ---- */
+  function t(code, key) {
+    var dict = S[code];
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+    if (S[FALLBACK] && Object.prototype.hasOwnProperty.call(S[FALLBACK], key)) {
+      return S[FALLBACK][key];
+    }
+    return "";
+  }
+
+  /* ---- apply a language across the entire page ---- */
+  function applyLanguage(code) {
+    if (!byCode(code)) code = FALLBACK;
+
+    var nodes = $$("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var key = el.getAttribute("data-i18n");
+      if (!key) continue;
+      var value = t(code, key);
+      if (!value) continue;
+
+      var tag = el.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        el.placeholder = value;
+      } else if (tag === "META") {
+        el.setAttribute("content", value);
+      } else {
+        el.textContent = value;
+      }
+    }
+
+    /* page-level attributes */
+    document.documentElement.setAttribute("lang", code);
+    document.documentElement.setAttribute("data-lang", code);
+    document.documentElement.setAttribute("dir", "ltr");
+
+    /* reflect active state in capsule strip */
+    $$(".lang-pill").forEach(function (pill) {
+      var isOn = pill.getAttribute("data-code") === code;
+      pill.classList.toggle("is-active", isOn);
+      pill.setAttribute("aria-pressed", isOn ? "true" : "false");
+    });
+
+    /* reflect active state in drawer chips */
+    $$(".lang-chip").forEach(function (chip) {
+      var isOn = chip.getAttribute("data-code") === code;
+      chip.classList.toggle("is-active", isOn);
+    });
+
+    /* page title */
+    var pageTitle = document.title;
+    if (pageTitle) {
+      var parts = pageTitle.split("—");
+      if (parts.length > 1) {
+        var chapterTitle = "";
+        /* pick whichever chapter this page is */
+        if (document.body.contains($('[data-i18n="c1.title"]'))) chapterTitle = t(code, "c1.title");
+        else if (document.body.contains($('[data-i18n="c2.title"]'))) chapterTitle = t(code, "c2.title");
+        else if (document.body.contains($('[data-i18n="c3.title"]'))) chapterTitle = t(code, "c3.title");
+        if (chapterTitle) document.title = chapterTitle + " — " + t(code, "brand.title");
+      }
+    }
+
+    setSaved(code);
+  }
+
+  /* ---- capsule strip in header ---- */
+  function buildCapsule() {
+    var wrap = $("#langCapsule");
+    if (!wrap) return;
+    LANGUAGES.forEach(function (lang) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lang-pill";
+      btn.setAttribute("data-code", lang.code);
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("title", lang.name);
+      btn.textContent = lang.native;
+      btn.addEventListener("click", function () { applyLanguage(lang.code); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ---- top drawer ---- */
+  function buildDrawer() {
+    if ($("#langDrawer")) return;
+
+    var scrim = document.createElement("div");
+    scrim.className = "lang-scrim";
+    document.body.appendChild(scrim);
+
+    var drawer = document.createElement("div");
+    drawer.className = "lang-drawer";
+    drawer.id = "langDrawer";
+    drawer.setAttribute("role", "dialog");
+    drawer.setAttribute("aria-modal", "true");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("aria-labelledby", "langDrawerTitle");
+    drawer.innerHTML =
+      '<div class="drawer-inner">' +
+        '<div class="drawer-head">' +
+          '<div>' +
+            '<h2 class="drawer-title" id="langDrawerTitle" data-i18n="drawer.title">Choose a language</h2>' +
+            '<p class="drawer-sub" data-i18n="drawer.sub">Fully translated — prose, headings, quotes, buttons</p>' +
+          '</div>' +
+          '<button type="button" class="drawer-close" aria-label="Close">&#10005;</button>' +
+        '</div>' +
+        '<div class="drawer-search">' +
+          '<input type="text" id="langSearch" autocomplete="off" ' +
+                 'placeholder="Search a language…" data-i18n-placeholder="drawer.search" />' +
+        '</div>' +
+        '<div class="lang-grid" id="langGrid"></div>' +
+      '</div>';
+
+    document.body.appendChild(drawer);
+
+    var grid = $("#langGrid", drawer);
+    LANGUAGES.forEach(function (lang, idx) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "lang-chip";
+      chip.setAttribute("data-code", lang.code);
+      chip.style.setProperty("--i", idx);
+      chip.innerHTML =
+        '<span class="chip-native">' + lang.native + '</span>' +
+        '<span class="chip-en">' + lang.name + '</span>';
+      chip.addEventListener("click", function () {
+        applyLanguage(lang.code);
+        closeDrawer();
+      });
+      grid.appendChild(chip);
+    });
+
+    /* search */
+    var search = $("#langSearch", drawer);
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      $$(".lang-chip", drawer).forEach(function (chip) {
+        var code = chip.getAttribute("data-code");
+        var lang = byCode(code);
+        if (!lang) return;
+        var hay = (lang.native + " " + lang.name + " " + code).toLowerCase();
+        chip.hidden = q.length > 0 && hay.indexOf(q) === -1;
+      });
+    });
+
+    /* close */
+    $(".drawer-close", drawer).addEventListener("click", closeDrawer);
+    scrim.addEventListener("click", closeDrawer);
+
+    /* open/close functions */
+    window.__openDrawer = function () {
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      scrim.classList.add("is-open");
+      document.body.classList.add("no-scroll");
+      var btn = $("#translatorBtn");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+      var active = $(".lang-chip.is-active", drawer);
+      if (active) active.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (search) { search.value = ""; $$(".lang-chip", drawer).forEach(function (c) { c.hidden = false; }); }
+    };
+    window.__closeDrawer = closeDrawer;
+
+    function closeDrawer() {
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      scrim.classList.remove("is-open");
+      document.body.classList.remove("no-scroll");
+      var btn = $("#translatorBtn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  /* ---- wire the translator button ---- */
+  function wireButton() {
+    var btn = $("#translatorBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var drawer = $("#langDrawer");
+      if (drawer && drawer.classList.contains("is-open")) window.__closeDrawer();
+      else if (window.__openDrawer) window.__openDrawer();
+    });
+  }
+
+  /* ---- keyboard: Escape to close ---- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && window.__closeDrawer) window.__closeDrawer();
+  });
+
+  /* ---- init ---- */
+  function init() {
+    buildCapsule();
+    buildDrawer();
+    wireButton();
+
+    var saved = getSaved();
+    var initial = saved && byCode(saved) ? saved : FALLBACK;
+    applyLanguage(initial);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  /* debug helper */
+  window.FamilyCode = {
+    languages: LANGUAGES,
+    setLanguage: applyLanguage
+  };
+})();
